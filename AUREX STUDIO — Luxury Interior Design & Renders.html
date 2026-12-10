@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AUREX STUDIO — Luxury Interior Design &amp; Renders</title>
+<meta name="claude:search" content="Portfolio and fee estimator for AUREX STUDIO, a luxury 2D and 3D interior design studio. Browse render plates with a plan-to-render slider, watch a simulated walkthrough reel, estimate a commission per square foot and send an inquiry. Styled like an architecture monograph, also known as an interior design portfolio site.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--linen:#F4F0E8;--ink:#121212;--esp:#1B1714;--bronze:#8a6a46;--alab:#EDE8DF;--prus:#0E1621;--silver:#D8DEE6;--obs:#0C0C0C;--verm:#FF4D1C;--saff:#E5A93C;
+--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+--pad:clamp(20px,5vw,48px);--gut:max(var(--pad),calc((100% - 1200px) / 2));box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{margin:0;max-width:100%;overflow-x:clip;background:var(--obs);color:var(--ink);font-family:var(--sans);font-size:clamp(15px,1.6vw,17px);line-height:1.55}
+h1,h2,h3,p{margin:0;overflow-wrap:anywhere}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--saff);outline-offset:3px}
+[hidden]{display:none!important}
+section{position:relative;overflow:hidden;padding:clamp(56px,9vw,112px) var(--gut)}
+.sec-h{font-family:var(--serif);font-weight:400;font-size:clamp(1.8rem,4.6vw,3.1rem);line-height:1.08;letter-spacing:-.01em;max-width:20ch}
+.meta{font-size:.78rem;letter-spacing:.02em}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* 1 HERO */
+#index{background:var(--linen);padding:0;
+background-image:linear-gradient(rgba(18,18,18,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(18,18,18,.07) 1px,transparent 1px);background-size:clamp(48px,8vw,96px) clamp(48px,8vw,96px)}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 20px;padding:14px var(--gut);border-bottom:1px solid var(--ink);background:var(--linen)}
+.bar b{font-family:var(--serif);font-weight:400;font-size:1.05rem;letter-spacing:.04em}
+.bar nav{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:.78rem}
+.bar nav a{text-decoration:none;padding:4px 0;border-bottom:1px solid transparent}
+.bar nav a:hover{border-color:var(--ink)}
+.bar nav a.cta{border:1px solid var(--bronze);padding:4px 12px}
+.stage{--fs:clamp(3.4rem,13vw,9.5rem);position:relative;padding:clamp(32px,6vw,72px) var(--gut) clamp(40px,7vw,80px)}
+.stage .l1,.stage .l2{position:relative;z-index:2;margin:0;font-family:var(--serif);font-weight:400;font-size:var(--fs);line-height:.9;letter-spacing:-.025em}
+.stage .l2{text-align:right;margin-top:calc(var(--fs) * -.4)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.slit{position:relative;z-index:1;width:min(560px,72%);height:clamp(240px,46vw,500px);margin:calc(var(--fs) * -.3) 0 0 auto;border:1px solid var(--ink);background:#d9cdb5}
+.slit svg{display:block;width:100%;height:100%}
+.slit::before,.slit::after{content:"";position:absolute;background:var(--ink)}
+.slit::before{left:-14px;right:-14px;top:50%;height:1px}.slit::after{top:-14px;bottom:-14px;left:50%;width:1px}
+.coord{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 32px;margin-top:clamp(28px,4vw,48px)}
+.coord p{max-width:36ch;border-left:2px solid var(--bronze);padding-left:12px;font-size:.9rem}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.acts a{font-size:.8rem;text-decoration:none;border:1px solid var(--ink);padding:8px 14px;background:var(--linen)}
+.acts a:first-child{background:var(--ink);color:var(--linen)}
+
+/* 2 GALLERY */
+#archive{background:var(--esp);color:var(--alab);
+background-image:radial-gradient(rgba(237,232,223,.05) 1px,transparent 1.2px),radial-gradient(rgba(138,106,70,.07) 1px,transparent 1.4px);background-size:7px 7px,13px 11px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:clamp(20px,4vw,40px) 0}
+.filters button{background:none;border:1px solid #5b4630;color:inherit;padding:8px 14px;font-size:.82rem}
+.filters button[aria-pressed=true]{background:var(--alab);color:var(--esp);border-color:var(--alab)}
+.plates{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(18px,3vw,40px)}
+.plate{border:1px solid #5b4630;padding:clamp(10px,2vw,18px)}
+.cmp{position:relative;aspect-ratio:400/260;background:#000;overflow:hidden;--p:50%;touch-action:pan-y}
+.cmp svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cmp .pl{clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.cmp .knob{position:absolute;top:0;bottom:0;left:var(--p);width:2px;background:var(--saff);transform:translateX(-1px);pointer-events:none}
+.cmp .knob::after{content:"";position:absolute;top:50%;left:50%;width:22px;height:22px;border:2px solid var(--saff);border-radius:50%;background:rgba(27,23,20,.7);transform:translate(-50%,-50%)}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:ew-resize}
+.cmp input:focus-visible+.knob{background:#fff}
+.tag{position:absolute;bottom:6px;font-family:var(--mono);font-size:10px;background:rgba(27,23,20,.78);padding:2px 6px;pointer-events:none}
+.tag.a{left:6px}.tag.b{right:6px}
+.ruler{height:10px;margin:10px 0 8px;background:repeating-linear-gradient(90deg,var(--bronze) 0 1px,transparent 1px 10px);border-bottom:1px solid var(--bronze);background-size:100% 6px;background-repeat:repeat-x}
+.pm{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;align-items:baseline}
+.pm h3{font-family:var(--serif);font-weight:400;font-size:clamp(1.1rem,2.4vw,1.45rem)}
+.seg{display:flex;gap:6px;margin-top:10px}
+.seg button{flex:1;background:none;border:1px solid #5b4630;font-size:.75rem;padding:6px 4px}
+.seg button:hover{border-color:var(--alab)}
+
+/* 3 CINEMA */
+#film{background:var(--prus);color:var(--silver);
+background-image:linear-gradient(rgba(216,222,230,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(216,222,230,.07) 1px,transparent 1px);background-size:clamp(40px,6vw,72px) clamp(40px,6vw,72px)}
+.reel{border:1px solid rgba(216,222,230,.5);padding:clamp(6px,1.2vw,12px);margin-top:clamp(20px,4vw,40px)}
+.screen{position:relative;aspect-ratio:21/9;min-height:150px;background:#000;overflow:hidden}
+.screen svg{width:100%;height:100%;display:block}
+.cap{position:absolute;left:10px;top:8px;font-family:var(--mono);font-size:clamp(9px,1.4vw,12px);background:rgba(14,22,33,.7);padding:3px 8px}
+.ctl{display:flex;align-items:center;gap:clamp(8px,2vw,16px);padding-top:10px}
+.ctl button{background:none;border:1px solid rgba(216,222,230,.5);width:38px;height:34px;flex:none}
+.tl{position:relative;flex:1;min-width:0;height:34px}
+.tl input{position:absolute;inset:0;width:100%;height:100%;margin:0;background:none;accent-color:var(--silver)}
+.tl i{position:absolute;top:4px;width:1px;height:8px;background:var(--silver);pointer-events:none}
+.time{font-family:var(--mono);font-size:.75rem;white-space:nowrap}
+.chaps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
+.chaps button{background:none;border:1px solid rgba(216,222,230,.3);text-align:left;padding:8px 10px;font-size:.8rem;min-width:0;overflow-wrap:anywhere}
+.chaps button[aria-current=true]{background:rgba(216,222,230,.14);border-color:var(--silver)}
+.strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,130px),1fr));gap:10px;margin-top:clamp(18px,3vw,32px);padding:12px;border-left:12px dotted rgba(216,222,230,.35);border-right:12px dotted rgba(216,222,230,.35)}
+.clip{background:none;border:0;padding:0;text-align:left;display:block}
+.clip svg{display:block;width:100%;border:1px solid rgba(216,222,230,.4)}
+.clip.v svg{aspect-ratio:9/16;object-fit:cover}.clip.w svg{aspect-ratio:16/9}
+.clip span{display:block;font-size:.72rem;padding-top:4px;font-family:var(--mono)}
+.clip[aria-current=true] svg{outline:2px solid var(--silver)}
+
+/* 4 LEDGER */
+#pricing{background:var(--obs);color:#f3efe8;
+background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:clamp(40px,6vw,72px) clamp(40px,6vw,72px)}
+#pricing::before{content:"";position:absolute;top:0;right:0;width:clamp(14px,3vw,40px);height:100%;background:repeating-linear-gradient(135deg,var(--verm) 0 2px,transparent 2px 14px);opacity:.55;pointer-events:none}
+.ledger{margin-top:clamp(20px,4vw,40px);border-top:2px solid var(--saff);position:relative}
+.row{display:grid;grid-template-columns:clamp(40px,8vw,90px) 1fr auto;gap:6px clamp(10px,3vw,32px);align-items:baseline;width:100%;text-align:left;background:rgba(12,12,12,.9);border:0;border-bottom:1px solid rgba(255,255,255,.25);padding:clamp(14px,2.4vw,26px) 8px}
+.row .n{font-family:var(--serif);font-size:clamp(1.3rem,3.2vw,2.1rem);color:var(--verm);line-height:1}
+.row h3{font-family:var(--serif);font-weight:400;font-size:clamp(1.05rem,2.4vw,1.55rem);line-height:1.15}
+.row p{grid-column:2;font-size:.82rem;opacity:.7}
+.row .rt{grid-row:1;grid-column:3;font-family:var(--mono);color:var(--saff);font-size:clamp(.8rem,2vw,1.1rem);white-space:nowrap}
+.row[aria-checked=true]{background:var(--verm);color:var(--obs)}
+.row[aria-checked=true] .n,.row[aria-checked=true] .rt{color:var(--obs)}
+.est{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(18px,4vw,48px);margin-top:clamp(24px,5vw,56px);position:relative}
+.est label{display:block;font-family:var(--mono);font-size:.75rem;margin-bottom:6px}
+.est input[type=range]{width:100%;accent-color:var(--verm);margin:6px 0 14px}
+.big{font-family:var(--serif);font-size:clamp(2rem,6vw,3.6rem);line-height:1;color:var(--saff);overflow-wrap:anywhere}
+.est textarea{width:100%;min-height:200px;background:#161616;border:1px solid rgba(255,255,255,.3);padding:12px;font-family:var(--mono);font-size:.74rem;resize:vertical}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btns a,.btns button{background:none;border:1px solid var(--saff);color:var(--saff);padding:8px 14px;font-size:.8rem;text-decoration:none}
+.btns a:hover,.btns button:hover{background:var(--saff);color:var(--obs)}
+
+/* 5 VISION */
+#inquire{background:#f3eee4;color:#14231b;
+background-image:linear-gradient(rgba(138,106,70,.35) 1px,transparent 1px),linear-gradient(90deg,rgba(138,106,70,.35) 1px,transparent 1px);background-size:clamp(80px,14vw,200px) clamp(80px,14vw,200px)}
+.vis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(24px,5vw,64px);align-items:start}
+.vis h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.2rem,7vw,4.6rem);line-height:1;letter-spacing:.01em;color:#0f2a1f}
+.vis p{max-width:52ch;margin-top:18px}
+.swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:22px;max-width:420px}
+.swatches i{aspect-ratio:1;display:block}
+form{background:#0f2a1f;color:#f3eee4;padding:clamp(20px,4vw,44px);outline:1px solid #c9a35d;outline-offset:-10px}
+form h3{font-family:var(--serif);font-weight:400;font-size:1.6rem;text-align:center;margin-bottom:14px}
+.f{margin-bottom:14px}
+.f label{display:block;font-size:.72rem;opacity:.8}
+.f input,.f select,.f textarea{width:100%;background:none;border:0;border-bottom:1px solid rgba(243,238,228,.55);padding:8px 0;border-radius:0}
+.f select option{color:#111}
+.f input:invalid:not(:placeholder-shown){border-color:#ff9a7a}
+.err{color:#ffb39a;font-size:.74rem;min-height:1em}
+form button{width:100%;background:#c9a35d;color:#14231b;border:0;padding:12px;font-weight:600}
+.ok{margin-top:12px;font-size:.85rem;color:#c9e3b8}
+footer{background:#0f2a1f;color:#c9a35d;padding:18px var(--gut);font-family:var(--mono);font-size:.72rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+@media (max-width:520px){.row{grid-template-columns:36px 1fr}.row .rt{grid-column:2;grid-row:auto}.chaps{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<section id="index" aria-label="Index">
+  <div class="bar">
+    <b>AUREX STUDIO</b>
+    <nav aria-label="Primary"><a href="#index">Index</a><a href="#archive">Archive</a><a href="#film">Film</a><a href="#pricing">Pricing</a><a class="cta" href="#inquire">Inquire</a></nav>
+  </div>
+  <div class="stage">
+    <h1 class="l1">AUREX<span class="sr"> STUDIO</span></h1>
+    <div class="slit" role="img" aria-label="Render of a travertine staircase lit from above"><svg id="stairs" viewBox="0 0 200 420" preserveAspectRatio="xMidYMid slice"></svg></div>
+    <div class="l2" aria-hidden="true">STUDIO</div>
+    <div class="coord">
+      <p>Spatial alchemy: luxury 2D &amp; 3D interior design, realistic renders and exterior elevations.</p>
+      <div class="acts"><a href="#archive">View the archive</a><a href="#pricing">Estimate a commission</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="archive" aria-labelledby="ah">
+  
+  <h2 class="sec-h" id="ah">Plans become rooms</h2>
+  <div class="filters" role="group" aria-label="Filter plates">
+    <button type="button" data-f="all" aria-pressed="true">All</button>
+    <button type="button" data-f="ext" aria-pressed="false">Exterior Elevations</button>
+    <button type="button" data-f="bed" aria-pressed="false">Master Bedrooms</button>
+    <button type="button" data-f="kids" aria-pressed="false">Kids &amp; Thematic Suites</button>
+  </div>
+  <div class="plates" id="plates"></div>
+</section>
+
+<section id="film" aria-labelledby="fh">
+  
+  <h2 class="sec-h" id="fh">Walk through before it’s built</h2>
+  <div class="reel">
+    <div class="screen"><svg id="scene" viewBox="0 0 640 274" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Simulated walkthrough of an arched hall"></svg><div class="cap" id="cap"></div></div>
+    <div class="ctl">
+      <button type="button" id="pp" aria-label="Play">▶</button>
+      <div class="tl"><input type="range" id="scrub" min="0" max="300" value="0" step="1" aria-label="Timeline"><i style="left:33.3%"></i><i style="left:66.6%"></i></div>
+      <span class="time" id="time">00:00 / 05:00</span>
+    </div>
+    <div class="chaps" id="chaps"></div>
+  </div>
+  <div class="strip" id="strip"></div>
+</section>
+
+<section id="pricing" aria-labelledby="ph">
+  
+  <h2 class="sec-h" id="ph">Priced by the square foot</h2>
+  <div class="ledger" id="ledger" role="radiogroup" aria-label="Service"></div>
+  <div class="est">
+    <div>
+      <label for="area">Area · <span id="areaV">2,500</span> sq.ft</label>
+      <input type="range" id="area" min="1000" max="10000" step="250" value="2500">
+      <p class="meta">Estimated commission</p>
+      <p class="big" id="total">₹0</p>
+      <p class="meta" id="words" style="margin-top:8px;color:var(--saff)"></p>
+    </div>
+    <div>
+      <label for="brief">Project brief</label>
+      <textarea id="brief" readonly></textarea>
+      <div class="btns"><button type="button" id="copy">Copy brief</button><a id="wa" href="#" target="_blank" rel="noopener">WhatsApp</a><a id="ig" href="https://ig.me/m/aurex_studio__1" target="_blank" rel="noopener">Instagram DM</a></div>
+      <p class="meta" id="cs" aria-live="polite" style="margin-top:8px;min-height:1.2em"></p>
+    </div>
+  </div>
+</section>
+
+<section id="inquire" aria-labelledby="vh">
+  <div class="vis">
+    <div>
+      
+      <h2 id="vh">THE 100 CR VISION</h2>
+      <p>One hundred crore rupees of considered space: homes, suites and elevations drawn in 2D, proven in 3D and built to the drawing. AUREX STUDIO measures its ambition in rooms that people live in well, one plate at a time.</p>
+      <div class="swatches" aria-hidden="true"><i style="background:#0f2a1f"></i><i style="background:#c9a35d"></i><i style="background:#e8dcc3"></i><i style="background:#cfc3ac"></i></div>
+    </div>
+    <form id="form" novalidate>
+      <h3>Book a consultation</h3>
+      <div class="f"><label for="n">Name</label><input id="n" name="n" autocomplete="name" required minlength="2"><div class="err" id="e-n"></div></div>
+      <div class="f"><label for="em">Email</label><input id="em" name="em" type="email" autocomplete="email" required><div class="err" id="e-em"></div></div>
+      <div class="f"><label for="sv">Service</label><select id="sv" required><option value="">Choose a service</option><option>2D Architectural Planning</option><option>3D Photorealistic Visualization</option><option>Complete Turnkey Atelier</option></select><div class="err" id="e-sv"></div></div>
+      <div class="f"><label for="pt">Property type</label><select id="pt" required><option value="">Choose a property type</option><option>Apartment</option><option>Villa</option><option>Commercial space</option></select><div class="err" id="e-pt"></div></div>
+      <button type="submit">Start project</button>
+      <p class="ok" id="ok" role="status"></p>
+    </form>
+  </div>
+</section>
+<footer><span>AUREX STUDIO</span><a href="https://instagram.com/aurex_studio__1" target="_blank" rel="noopener">@aurex_studio__1</a></footer>
+
+<script>
+(function(){
+"use strict";
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var SV='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice">';
+
+/* Hero staircase */
+(function(){var s=$("#stairs");if(!s)return;
+var h='<defs><linearGradient id="lw" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f7f1e2"/><stop offset="1" stop-color="#b9a886"/></linearGradient><linearGradient id="bm" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect width="200" height="420" fill="url(#lw)"/>';
+for(var i=0;i<12;i++){var x=14+i*13,y=392-i*30;h+='<rect x="'+x+'" y="'+y+'" width="190" height="9" fill="#e6d9bd"/><rect x="'+x+'" y="'+(y+9)+'" width="13" height="21" fill="#a8946f"/><rect x="'+x+'" y="'+(y+30)+'" width="190" height="3" fill="#7d6a4a" opacity=".35"/>'}
+h+='<polygon points="70,0 140,0 40,420 -30,420" fill="url(#bm)"/><line x1="14" y1="372" x2="170" y2="12" stroke="#121212" stroke-width="1.2"/>';
+s.innerHTML=h}());
+
+/* Plate artwork */
+function render(k){var h=SV,i;
+if(k==="ext"){h+='<rect width="400" height="260" fill="#bcd3df"/><rect y="196" width="400" height="64" fill="#6c8a4b"/><rect x="40" y="104" width="320" height="96" fill="#d9c7a3"/><polygon points="40,104 200,86 360,104" fill="#b8664a"/><polygon points="168,104 200,70 232,104" fill="#cdb88f"/><rect x="168" y="104" width="64" height="96" fill="#e2d3b3"/>';
+for(i=0;i<5;i++){h+='<rect x="'+(62+i*64)+'" y="124" width="22" height="34" fill="#44546a"/><rect x="'+(62+i*64)+'" y="124" width="22" height="3" fill="#f1e8d2"/>'}
+h+='<path d="M188 200v-34a12 12 0 0124 0v34z" fill="#4b3322"/><rect x="40" y="196" width="320" height="6" fill="#efe6d0"/>';for(i=0;i<8;i++)h+='<circle cx="'+(60+i*40)+'" cy="206" r="7" fill="#3e6a34"/>'}
+if(k==="bed"){h+='<rect width="400" height="260" fill="#d8c3a0"/><rect x="0" y="0" width="400" height="26" fill="#f3e6c8"/><rect x="20" y="40" width="70" height="170" fill="#8b6a46"/><rect x="310" y="40" width="70" height="170" fill="#8b6a46"/><rect x="100" y="50" width="200" height="110" fill="#c7d0b1"/><path d="M130 150c10-50 20-60 25-30s20-60 35-10 30-50 50 20" fill="none" stroke="#5f7a50" stroke-width="5"/><rect x="110" y="150" width="180" height="50" fill="#efe9dc"/><rect x="120" y="136" width="70" height="22" fill="#9db08c"/><rect x="210" y="136" width="70" height="22" fill="#9db08c"/><rect y="210" width="400" height="50" fill="#a47c52"/><ellipse cx="200" cy="236" rx="130" ry="14" fill="#e6dccb"/><circle cx="104" cy="120" r="10" fill="#ffe3a0"/><circle cx="296" cy="120" r="10" fill="#ffe3a0"/>'}
+if(k==="kids"){h+='<rect width="400" height="260" fill="#f1cfc9"/><rect y="206" width="400" height="54" fill="#e8d3bb"/>';for(i=0;i<3;i++){h+='<path d="M'+(40+i*115)+' 206V96a45 45 0 0190 0v110z" fill="'+["#f6e1d8","#e7b6b0","#c9dcc8"][i]+'"/>'}
+h+='<rect x="150" y="150" width="100" height="40" rx="18" fill="#fff"/><circle cx="170" cy="120" r="16" fill="#fff" opacity=".8"/><circle cx="200" cy="128" r="12" fill="#fff" opacity=".8"/><ellipse cx="200" cy="232" rx="90" ry="14" fill="#f8efe4"/><circle cx="330" cy="200" r="22" fill="#e79aa0"/>'}
+return h+'</svg>'}
+function plan(k){var h=SV+'<rect width="400" height="260" fill="#f6f8fb"/>',i,L='stroke="#2c2c2c" fill="none"';
+for(i=1;i<20;i++)h+='<path d="M'+i*20+' 0V260M0 '+i*13+'H400" stroke="#cfd8e3" stroke-width=".5"/>';
+if(k==="ext"){h+='<g '+L+' stroke-width="1.6"><rect x="40" y="104" width="320" height="96"/><polygon points="40,104 200,86 360,104"/><polygon points="168,104 200,70 232,104"/><rect x="168" y="104" width="64" height="96"/><path d="M188 200v-34a12 12 0 0124 0v34"/>';for(i=0;i<5;i++)h+='<rect x="'+(62+i*64)+'" y="124" width="22" height="34"/>';h+='</g><path d="M40 224H360M40 218v12M360 218v12" stroke="#c0451f" stroke-width="1"/><text x="170" y="240" font-size="10" fill="#c0451f" font-family="monospace">32.00 m</text>'}
+else{var wx=k==="bed"?210:170;h+='<g '+L+'><rect x="50" y="30" width="300" height="190" stroke-width="5"/><path d="M'+wx+' 30V130H50M'+wx+' 130V220" stroke-width="4"/><path d="M'+(wx-30)+' 130a30 30 0 0030 -30" stroke-width="1"/><rect x="70" y="150" width="90" height="56" stroke-width="1.5"/><rect x="'+(wx+30)+'" y="50" width="70" height="46" stroke-width="1.5"/><path d="M280 220h40" stroke="#4c7fb0" stroke-width="5"/></g><path d="M50 242H350M50 236v12M350 236v12" stroke="#c0451f"/><text x="170" y="256" font-size="10" fill="#c0451f" font-family="monospace">'+(k==="bed"?"6.00 m":"5.40 m")+'</text>'}
+return h+'</svg>'}
+var PL=[["ext","Neoclassical Elevation","1:100"],["bed","Botanical Master Bedroom","1:50"],["kids","Pastel Arched Kids Suite","1:50"]];
+var pw=$("#plates");
+if(pw){pw.innerHTML=PL.map(function(p,i){return '<article class="plate" data-cat="'+p[0]+'"><div class="cmp"><div>'+render(p[0])+'</div><div class="pl">'+plan(p[0])+'</div><span class="tag a">2D PLAN</span><span class="tag b">3D RENDER</span><i class="knob"></i><input type="range" min="0" max="100" value="50" aria-label="Compare plan and render for '+p[1]+'"></div><div class="ruler" aria-hidden="true"></div><div class="pm"><span class="meta">PLATE 0'+(i+1)+'</span><h3>'+p[1]+'</h3><span class="meta">SCALE '+p[2]+'</span></div><div class="seg"><button type="button" data-v="100">Plan</button><button type="button" data-v="50">Split</button><button type="button" data-v="0">Render</button></div></article>'}).join("");
+$$(".plate").forEach(function(pl){var c=$(".cmp",pl),r=$("input",pl);if(!c||!r)return;
+var set=function(v){c.style.setProperty("--p",v+"%");r.value=v};
+r.addEventListener("input",function(){set(r.value)});
+$$(".seg button",pl).forEach(function(b){b.addEventListener("click",function(){set(b.getAttribute("data-v"))})})});
+$$(".filters button").forEach(function(b){b.addEventListener("click",function(){var f=b.getAttribute("data-f");
+$$(".filters button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});
+$$(".plate").forEach(function(p){p.hidden=!(f==="all"||p.getAttribute("data-cat")===f)})})})}
+
+/* Cinema */
+var CH=[["01 Walkthrough","#d8cdb8"],["02 Light Study","#f0cf8f"],["03 100 Cr Chronicle","#b5c1d3"]],T=0,play=false,timer=null;
+var scene=$("#scene"),scrub=$("#scrub"),pp=$("#pp"),tm=$("#time"),cap=$("#cap");
+function fmt(s){s=Math.floor(s);return ("0"+Math.floor(s/60)).slice(-2)+":"+("0"+s%60).slice(-2)}
+if(scene){var h='<rect id="sky" width="640" height="274" fill="#d8cdb8"/><rect y="200" width="640" height="74" fill="#b49a72"/>';
+for(var i=0;i<6;i++){var w=300-i*46,hh=240-i*34,x=320-w/2,y=200-hh;h+='<path d="M'+x+' 200V'+(y+w/2)+'a'+w/2+' '+w/2+' 0 01'+w+' 0V200z" fill="'+(i%2?"#cdbfa3":"#efe6d2")+'" stroke="#8c7a58" stroke-width="1.2"/>'}
+h+='<g id="beam" opacity=".55"><polygon points="0,0 70,0 180,274 60,274" fill="#fff6dc"/></g>';scene.innerHTML=h}
+var chaps=$("#chaps"),strip=$("#strip");
+if(chaps)chaps.innerHTML=CH.map(function(c,i){return '<button type="button" data-t="'+i*100+'">'+c[0]+'</button>'}).join("");
+if(strip)strip.innerHTML=[0,1,2,1,2,0].map(function(c,i){var v=i<3;return '<button type="button" class="clip '+(v?"v":"w")+'" data-t="'+c*100+'" aria-label="Clip '+(i+1)+'"><svg viewBox="0 0 90 '+(v?160:50)+'" preserveAspectRatio="xMidYMid slice"><rect width="90" height="160" fill="'+CH[c][1]+'"/><path d="M20 160V70a25 25 0 0150 0v90z" fill="#efe6d2" stroke="#8c7a58"/><circle cx="45" cy="'+(v?100:30)+'" r="8" fill="rgba(14,22,33,.6)"/></svg><span>'+CH[c][0].slice(3)+" · "+fmt([165,165,300,160,150,300][i])+'</span></button>'}).join("");
+function draw(){var c=T<100?0:T<200?1:2;
+if(scrub)scrub.value=T;if(tm)tm.textContent=fmt(T)+" / 05:00";if(cap)cap.textContent=CH[c][0];
+var sky=$("#sky");if(sky)sky.setAttribute("fill",CH[c][1]);
+var b=$("#beam");if(b)b.setAttribute("transform","translate("+(T/300*520)+" 0)");
+$$("#chaps button").forEach(function(x,i){x.setAttribute("aria-current",i===c)});
+$$("#strip .clip").forEach(function(x){x.setAttribute("aria-current",+x.getAttribute("data-t")===c*100)})}
+function stop(){play=false;clearInterval(timer);if(pp){pp.textContent="▶";pp.setAttribute("aria-label","Play")}}
+function start(){if(T>=300)T=0;play=true;if(pp){pp.textContent="❚❚";pp.setAttribute("aria-label","Pause")}
+clearInterval(timer);timer=setInterval(function(){T=Math.min(300,T+.25);draw();if(T>=300)stop()},250)}
+if(pp)pp.addEventListener("click",function(){play?stop():start()});
+if(scrub)scrub.addEventListener("input",function(){T=+scrub.value;draw()});
+$$("#chaps button,#strip .clip").forEach(function(b){b.addEventListener("click",function(){T=+b.getAttribute("data-t");draw();if(!play)start()})});
+draw();
+
+/* Ledger + estimator */
+var SVC=[["2D Architectural Planning","Zoning, furniture layout and technical drawings.",45],["3D Photorealistic Visualization","Materials, lighting and interior or exterior renders.",120],["Complete Turnkey Atelier","Design, material curation and site supervision.",250]];
+var sel=1,led=$("#ledger"),area=$("#area"),inr=function(n){return "₹"+n.toLocaleString("en-IN")};
+function words(n){return n>=1e7?(n/1e7).toFixed(2)+" crore":n>=1e5?(n/1e5).toFixed(2)+" lakh":""}
+function brief(){var a=+area.value,r=SVC[sel][2],t=a*r;
+return "AUREX STUDIO · Project brief\nService: "+SVC[sel][0]+"\nArea: "+a.toLocaleString("en-IN")+" sq.ft\nRate: "+inr(r)+" per sq.ft\nEstimated commission: "+inr(t)+"\nThis is an indicative estimate. The final quote follows a consultation."}
+function calc(){if(!area)return;var a=+area.value,t=a*SVC[sel][2],b=brief();
+$("#areaV").textContent=a.toLocaleString("en-IN");$("#total").textContent=inr(t);$("#words").textContent=words(t);$("#brief").value=b;
+var wa=$("#wa");if(wa)wa.href="https://wa.me/?text="+encodeURIComponent(b);
+$$(".row").forEach(function(r,i){r.setAttribute("aria-checked",i===sel)})}
+if(led){led.innerHTML=SVC.map(function(s,i){return '<button type="button" class="row" role="radio" aria-checked="false" data-i="'+i+'"><span class="n">0'+(i+1)+'</span><h3>'+s[0]+'</h3><span class="rt">'+inr(s[2])+' / SQ.FT</span><p>'+s[1]+'</p></button>'}).join("");
+$$(".row").forEach(function(r){r.addEventListener("click",function(){sel=+r.getAttribute("data-i");calc()})})}
+if(area)area.addEventListener("input",calc);
+function msg(t){var e=$("#cs");if(e)e.textContent=t}
+function copy(){var ta=$("#brief");if(!ta)return Promise.resolve();
+if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(ta.value);
+return new Promise(function(ok,no){try{ta.select();document.execCommand("copy")?ok():no()}catch(e){no(e)}})}
+var cb=$("#copy");if(cb)cb.addEventListener("click",function(){copy().then(function(){msg("Brief copied.")},function(){msg("Copy failed. Select the text and copy it manually.")})});
+var ig=$("#ig");if(ig)ig.addEventListener("click",function(){copy().then(function(){msg("Brief copied. Paste it into the Instagram DM.")},function(){})});
+calc();
+
+/* Inquiry form */
+var form=$("#form");
+if(form)form.addEventListener("submit",function(ev){ev.preventDefault();
+var v={n:$("#n").value.trim(),em:$("#em").value.trim(),sv:$("#sv").value,pt:$("#pt").value},bad=0,
+E={n:v.n.length<2?"Enter your name.":"",em:/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.em)?"":"Enter a valid email address.",sv:v.sv?"":"Choose a service.",pt:v.pt?"":"Choose a property type."};
+Object.keys(E).forEach(function(k){var e=$("#e-"+k);if(e)e.textContent=E[k];if(E[k])bad++});
+var ok=$("#ok");if(!ok)return;
+if(bad){ok.textContent="";var f=Object.keys(E).filter(function(k){return E[k]})[0],el=$("#"+f);if(el)el.focus();return}
+ok.textContent="Thank you, "+v.n+". We will email "+v.em+" to book your "+v.sv.toLowerCase()+" consultation.";form.reset()});
+}());
+</script>
+</body>
+</html>
